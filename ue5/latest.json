@@ -16,18 +16,18 @@
     },
     {
       "path": "Content/Python/subsolo_build004.py",
-      "bytes": 36168,
-      "sha256": "8b5148ffe272f9f2eee555d063b31ad4fc311cf75142916aaee170c86bb08eee"
+      "bytes": 36762,
+      "sha256": "71ebdff19624b46d4556c69bc1bf024c08e7d9fd2024a2cc53dac5c7b907acc5"
     },
     {
       "path": "Content/Python/subsolo_preview004.py",
-      "bytes": 6723,
-      "sha256": "3ae0698f02fa527456e4c076bf971515f40c26184c0f35d1320000ae9f7eb141"
+      "bytes": 7605,
+      "sha256": "5aff6392a0dbf9265deca0d08138c70aa41a275939df992397eb09a8d716e9b1"
     },
     {
       "path": "Content/Subsolo/LEIA-ME.txt",
-      "bytes": 737,
-      "sha256": "dc1cd2485ab43c6475e25370e28367456f8024a3fbbf60633fd4f1d2a4619a7a"
+      "bytes": 918,
+      "sha256": "1de06ff7fad1880cac529e31f1bf517b8f3c3bbca6ad78bf3e551a9314d531b9"
     }
   ]
 }

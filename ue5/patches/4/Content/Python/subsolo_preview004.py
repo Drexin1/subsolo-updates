@@ -92,7 +92,19 @@ def enemy_step(world,pawn,pc,dt):
         if d>2100:
             e["alert"]=False
         if not e["alert"]:
-            anim(mesh,e,"idle")
+            hx,hy,hz=e["home"]
+            # Local bounded patrol with collision sweep, no new pathfinding claims.
+            goalx=hx+95.0*math.sin(t*.42+hx*.01)
+            goaly=hy+45.0*math.sin(t*.30+hy*.01)
+            vx,vy=goalx-p.x,goaly-p.y
+            dist=length(vx,vy)
+            if dist>18:
+                step=min(dist,50.0*dt)
+                anim(mesh,e,"walk")
+                actor.set_actor_rotation(u.Rotator(roll=0,pitch=0,yaw=math.degrees(math.atan2(vy,vx))),False)
+                actor.set_actor_location(u.Vector(p.x+vx/dist*step,p.y+vy/dist*step,p.z),True,False)
+            else:
+                anim(mesh,e,"idle")
             continue
         yaw=math.degrees(math.atan2(dy,dx))
         current=actor.get_actor_rotation().yaw
@@ -102,6 +114,9 @@ def enemy_step(world,pawn,pc,dt):
             anim(mesh,e,"idle")
             if t>=e["next_attack"] and not state["dead"]:
                 e["next_attack"]=t+1.25
+                barrier=u.SystemLibrary.line_trace_single(world,u.Vector(p.x,p.y,p.z+85),u.Vector(player.x,player.y,player.z+45),u.TraceTypeQuery.TRACE_TYPE_QUERY1,False,[actor,pawn],u.DrawDebugTrace.NONE,True)
+                if barrier:
+                    continue
                 state["hp"]=max(0,state["hp"]-12.0)
                 u.GameplayStatics.apply_damage(pawn,12.0,None,actor,None)
                 message(world,"INTEGRIDADE: %d%%"%state["hp"])

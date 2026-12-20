@@ -125,7 +125,13 @@ def outdoor():
         optional(settings,key,val)
     prop(pp,"settings",settings)
     try:
-        pp.add_or_update_blendable(bodycam_lens(),1.0)
+        lens=bodycam_lens()
+        # Do not auto-activate an unverified custom shader on the main map.
+        # Native camera postprocess remains enabled by default.
+        if os.path.isfile(os.path.join(STATE,"enable-custom-lens.txt")):
+            pp.add_or_update_blendable(lens,1.0)
+        else:
+            log("Experimental lens asset saved; default optics remain active.")
     except Exception as exc:
         log("Lens material unavailable; standard postprocess retained: "+str(exc))
 
@@ -336,10 +342,10 @@ def wet_ground():
     # Sample the local concrete albedo and normal in world-space XY; no
     # stretched UVs when the road is a long static mesh.
     folder=ROOT+"/Materials"
-    path=folder+"/M_WeatheredRoad003"
+    path=folder+"/M_WeatheredRoad004"
     if EAL.does_asset_exist(path):
         return asset(path)
-    m=ASSETS.create_asset("M_WeatheredRoad003",folder,u.Material,u.MaterialFactoryNew())
+    m=ASSETS.create_asset("M_WeatheredRoad004",folder,u.Material,u.MaterialFactoryNew())
     ml=u.MaterialEditingLibrary
     def node(cls,x,y):
         return ml.create_material_expression(m,cls,x,y)
@@ -647,6 +653,13 @@ def cinematic(name, shots):
     prop(actor,"playback_settings",settings)
     return path
 
+def safe_cinematic(name,shots):
+    try:
+        return cinematic(name,shots)
+    except Exception:
+        log("Cinematic generation failed; playable map retained: "+traceback.format_exc())
+        return None
+
 def new_map(name):
     path=unique(ROOT+"/Maps/"+name)
     if not LEVEL.new_level(path,False):
@@ -698,7 +711,7 @@ def main():
     if os.path.isfile(MARK):
         with open(MARK,encoding="utf-8") as f:
             info=json.load(f)
-        if info.get("build")==BUILD and all(EAL.does_asset_exist(info[k]) for k in ("station","base","intro","arrival")):
+        if info.get("build")==BUILD and all(EAL.does_asset_exist(info[k]) for k in ("station","base")):
             log("Build 004 already generated. Assets preserved.")
             return
     log("Generating native maps and sequences. Existing FPS assets are read only.")
@@ -719,7 +732,7 @@ def main():
     street_detail004(3350)
     player((240,0,105))
     target_actors([(2030,240,100),(4520,450,100),(7000,-390,100),(8710,300,100)])
-    intro=cinematic("LS_Estacao06_B004",[
+    intro=safe_cinematic("LS_Estacao06_B004",[
         (0,3,(180,-105,153),(410,-80,161),(840,0,169),(900,0,164),30),
         (3,6,(1060,165,182),(1250,130,180),(1300,365,145),(1530,535,165),37),
         (6,9,(230,-12,163),(240,0,165),(960,0,160),(1120,0,165),28)
@@ -735,7 +748,7 @@ def main():
     sign("Chegada","42 MINUTOS DEPOIS / ACESSO OESTE",(-350,-280,230),180,25)
     player((700,0,105))
     target_actors([(1700,300,100),(3500,-500,100),(4900,400,100),(5500,-300,100),(6100,350,100)])
-    arrival=cinematic("LS_ChegadaBase17_B004",[
+    arrival=safe_cinematic("LS_ChegadaBase17_B004",[
         (0,3,(-1480,-310,165),(-1060,-190,161),(-350,0,155),(0,0,155),32),
         (3,9,(-800,0,160),(270,0,160),(500,0,180),(1500,0,180),28),
         (9,14,(900,-1450,1600),(2300,-1000,1250),(3300,0,100),(4500,0,140),35),
@@ -748,7 +761,7 @@ def main():
         set_startup_map(first)
     except Exception as e:
         log("Startup map configuration not changed: "+str(e))
-    result={"build":BUILD,"station":first,"base":second,"intro":intro,"arrival":arrival,"status":"generated"}
+    result={"build":BUILD,"station":first,"base":second,"intro":intro,"arrival":arrival,"status":"generated" if intro and arrival else "maps_generated_cinematic_partial"}
     temp=MARK+".tmp"
     with open(temp,"w",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
