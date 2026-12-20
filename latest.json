@@ -1,8 +1,8 @@
 {
-  "Build": 27,
+  "Build": 28,
   "base": 18,
   "files": {
-    "JOGAR.html": "883f257e093c5dc8ba2b0f90b11cd09452d71218fb582ead5c3f36a0316fa909",
+    "JOGAR.html": "b3b2a7ad1dcd36204b267dabf63525989bd2bf71fa4efba32bc0b0f7cf5a8909",
     "acervo-render.js": "44b6d582f114921ff4f7d77d1110a825d2bd33824335466d32b36d51aad5b351",
     "bodycam20.js": "9c778c3c0ea9711aecedf4399a6b281a30ed722e5b56e387e98b94e14079e28a",
     "cinema21.js": "8f456b7de83edd89e251ef5a78b396b97513f1e50ab8b7be0b2cc8b5acddfc79",
@@ -11,6 +11,6 @@
     "assets24.js": "3aae8e68d94c018da1ef98c6061ac2d689b76b112a297981ea115bfe38a36c4f",
     "ambiente25.js": "f0266fbb47f918941dbba0b0906c180fec0c1a4c9549994c14d01c70889128f5",
     "vegetacao26.js": "e5fa66fc8aaf8d971432f7fc1bb4380a37b4e2dc3f81ea37659fc8833c7d918e",
-    "ambulancia27.js": "b6680d48938e0d13b79589bf9280007afce84cb90293a9b355c77bfcb6a01661"
+    "ambulancia27.js": "bced600b1a960b419f9f2aaaf3203b641b1e88116534dbf0a59941f6672204e9"
   }
 }
