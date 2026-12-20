@@ -1,28 +1,33 @@
 {
   "schema": 1,
   "channel": "subsolo-ue5",
-  "build": 3,
-  "version": "0.03",
+  "build": 4,
+  "version": "0.04",
   "files": [
     {
       "path": "SUBSOLO-Version.txt",
       "bytes": 38,
-      "sha256": "4bb844c1c3014e33a5008495071e1e20a6d1d3e6c2c444de60cfeeb1ec0c84d4"
+      "sha256": "584d39f75115590c5192c750485af91ead8fa590edd1515a84e7aaf17f421d60"
     },
     {
       "path": "Content/Python/init_unreal.py",
-      "bytes": 697,
-      "sha256": "17d8e8d2f8f45c001a3c091f5f2140d82d49fcf25d6c07d98247a766beab9443"
+      "bytes": 727,
+      "sha256": "bab3844a1ab848aba1e10e2c83cdea926ac25ae3034428f72c6a952ad31a8c73"
     },
     {
-      "path": "Content/Python/subsolo_build003.py",
-      "bytes": 29281,
-      "sha256": "ff64c6e00890b494bfffaa24ef76af0eb98ccde16a433ab1f651aa1ecefc7bb7"
+      "path": "Content/Python/subsolo_build004.py",
+      "bytes": 36168,
+      "sha256": "8b5148ffe272f9f2eee555d063b31ad4fc311cf75142916aaee170c86bb08eee"
+    },
+    {
+      "path": "Content/Python/subsolo_preview004.py",
+      "bytes": 6723,
+      "sha256": "3ae0698f02fa527456e4c076bf971515f40c26184c0f35d1320000ae9f7eb141"
     },
     {
       "path": "Content/Subsolo/LEIA-ME.txt",
-      "bytes": 643,
-      "sha256": "424e485938efb2612d67c214cd614e9606bc5687d85ba88cd7a74253d56c5915"
+      "bytes": 737,
+      "sha256": "dc1cd2485ab43c6475e25370e28367456f8024a3fbbf60633fd4f1d2a4619a7a"
     }
   ]
 }
