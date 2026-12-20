@@ -485,7 +485,10 @@ def cinematic(name, shots):
         comp=a.get_cine_camera_component()
         prop(comp,"current_focal_length",float(focal))
         optional(comp,"current_aperture",8.0)
-        optional(comp,"focus_settings",u.CameraFocusSettings(focus_method=u.CameraFocusMethod.DISABLE))
+        try:
+            optional(comp,"focus_settings",u.CameraFocusSettings(focus_method=u.CameraFocusMethod.DISABLE))
+        except Exception as exc:
+            log("Camera focus default: "+str(exc))
         binding=seq.add_possessable(a)
         track=binding.add_track(u.MovieScene3DTransformTrack)
         section=track.add_section()
