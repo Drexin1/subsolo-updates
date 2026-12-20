@@ -1,8 +1,9 @@
 {
-  "Build": 19,
+  "Build": 20,
   "base": 18,
   "files": {
-    "JOGAR.html": "e9f3e14e9942b3327ea3673e02890e03ff4f41bd8b3f1c68f283098e09c81aa5",
+    "JOGAR.html": "28851a3ad4b30d029d3727b62ddd9e2a8442b8e0e450473004be44ebe547a589",
+    "bodycam20.js": "332e6bcfae924d7d8743e57ae9fbddab747474fd45460ace9d2fa2ec9a55d2e0",
     "acervo-render.js": "44b6d582f114921ff4f7d77d1110a825d2bd33824335466d32b36d51aad5b351"
   }
 }
