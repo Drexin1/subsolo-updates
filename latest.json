@@ -1,8 +1,8 @@
 {
-  "Build": 52,
+  "Build": 53,
   "base": 18,
   "files": {
-    "JOGAR.html": "6ffce00bfe501f7efb70dd90c8e5e7328530d194e200a122e6cf4dc24ca437bc",
+    "JOGAR.html": "79e8bbd0e8110246303efc3ccbca8244453596abd033dc3e0aea4dea6158c054",
     "acervo-render.js": "c2f3b18b52e2080920bd2e498b930903756750c751e2201db894d7225df035c2",
     "bodycam20.js": "7f9882599cc646fd5f8f8105e37942056dae05626aa6f86fa10ef4c4ddd25d2a",
     "cinema21.js": "8b748aaf081e5f0e634c4d3ee2309f277f87c81a6f217175b5b9f50e7e44397b",
@@ -19,7 +19,7 @@
     "jogo.js": "665a690188dc14a6913fa62400d40382a6e5e8bd0f4bcee73d40f75cefe42dbe",
     "luz-dia.js": "8e3e8da22f42ad73aee0b0eb76a0177ae30be7dab6c5b71dce6fa62734d13eb7",
     "main.js": "0fe9269a5fea22522720c9e27b41a11826cab08b051a1ea3ac6de37c8ddf6d92",
-    "modelos.js": "cfe22f8f7965577c8bd3c12d189e751ef7bf7acea91e25bcfb12f66301f68dfa",
+    "modelos.js": "bcac975d27a2a570a1ef7b5b636b9d8baf673d0045bb2e7223951e2108c5bfbc",
     "render.js": "bc7827fc315727ee07b4c6e996d1af43550a49295df8910b27921755f4cb665f",
     "som.js": "2d46888f43a5f936f34c3dd58ae3383d0b81a2ff9b2e7f1ba921344b382bcd11"
   }
