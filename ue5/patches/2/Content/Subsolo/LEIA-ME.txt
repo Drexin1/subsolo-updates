@@ -1,0 +1,11 @@
+SUBSOLO UE5 0.02 - FIRST NATIVE LEVELS
+Requires Unreal Editor 5.9 and PythonScriptPlugin, SequencerScripting.
+The startup hook runs only in the editor. Generated maps and Level Sequences are native assets, not a WebGL game.
+Maps: /Game/Subsolo/Maps/L_Estacao06_B002 and L_Base17_B002 (unique suffix if an earlier attempt exists).
+The first map is opened once generation succeeds. Press Play from the editor.
+Original FPS character, weapon, animations and GameMode are preserved.
+The station and street are connected; Base 17 is a separate playable map with a 17-second native cinematic.
+Training targets use the existing BP_AI; they are not infected AI.
+The panel, radio, rescue and archive objects are scenery/mission markers only. No automatic chapter transition or cinematic dialogue audio yet.
+The art uses local StarterContent. This is a first native level layout, not final photoreal art.
+Check Saved/SubsoloBuild/build-002.log and build-002.json for the actual generated assets and errors.
