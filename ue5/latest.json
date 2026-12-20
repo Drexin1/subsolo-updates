@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "channel": "subsolo-ue5",
+  "build": 1,
+  "version": "0.01",
+  "files": [
+    {
+      "path": "SUBSOLO-Version.txt",
+      "sha256": "4761dfe69ddd177fde3496d2fe3131f0d8774defcda989d1c80c858ee66694dc",
+      "bytes": 38
+    }
+  ]
+}
