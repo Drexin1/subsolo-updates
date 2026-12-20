@@ -3,6 +3,7 @@ import os
 import json
 import math
 import traceback
+import shutil
 import time
 import unreal as u
 
@@ -13,7 +14,7 @@ ACTORS = u.get_editor_subsystem(u.EditorActorSubsystem)
 EDIT = u.get_editor_subsystem(u.UnrealEditorSubsystem)
 ASSETS = u.AssetToolsHelpers.get_asset_tools()
 EAL = u.EditorAssetLibrary
-STATE = os.path.join(u.Paths.project_saved_dir(), "SubsoloBuild")
+STATE = os.path.join(u.Paths.convert_relative_path_to_full(u.Paths.project_saved_dir()), "SubsoloBuild")
 MARK = os.path.join(STATE, "build-002.json")
 LOG = os.path.join(STATE, "build-002.log")
 os.makedirs(STATE, exist_ok=True)
@@ -83,7 +84,7 @@ def cylinder(label, pos, size, mat, angle=(0,0,0)):
 def sign(label, text, pos, yaw=180, size=26, color=(220,210,173)):
     a = spawn(u.TextRenderActor, label, pos, (0,0,yaw))
     c = a.get_component_by_class(u.TextRenderComponent)
-    prop(c, "text", u.Text(text))
+    c.set_text(text)
     prop(c, "world_size", size)
     prop(c, "text_render_color", u.Color(r=color[0],g=color[1],b=color[2],a=255))
     optional(c, "horizontal_alignment", u.HorizTextAligment.EHTA_CENTER)
@@ -304,6 +305,34 @@ def target_actors(points):
         for i,p in enumerate(points):
             spawn(cls,"Alvo de teste "+str(i+1),p,(0,0,180))
 
+def set_startup_map(path):
+    # Preserve every unrelated setting and the converted engine association.
+    config = os.path.join(u.Paths.convert_relative_path_to_full(u.Paths.project_config_dir()), "DefaultEngine.ini")
+    backup = os.path.join(STATE, "DefaultEngine.before002.ini")
+    if not os.path.isfile(backup):
+        shutil.copy2(config, backup)
+    with open(config, "r", encoding="utf-8-sig") as f:
+        lines = f.read().splitlines()
+    header = "[/Script/EngineSettings.GameMapsSettings]"
+    value = path+"."+path.rsplit("/",1)[-1]
+    values = {"EditorStartupMap":value, "GameDefaultMap":value}
+    if header not in lines:
+        lines.extend(["",header])
+    start=lines.index(header)+1
+    stop=next((i for i in range(start,len(lines)) if lines[i].lstrip().startswith("[")),len(lines))
+    for key,val in values.items():
+        indices=[i for i in range(start,stop) if lines[i].split("=",1)[0].strip()==key]
+        if indices:
+            for i in indices:
+                lines[i]=key+"="+val
+        else:
+            lines.insert(stop,key+"="+val)
+            stop+=1
+    temp=config+".subsolo.tmp"
+    with open(temp,"w",encoding="utf-8",newline="\n") as f:
+        f.write("\n".join(lines)+"\n")
+    os.replace(temp,config)
+
 def main():
     global CUBE,CYL,M
     if os.path.isfile(MARK):
@@ -347,6 +376,10 @@ def main():
     save_map()
     if not LEVEL.load_level(first):
         raise RuntimeError("Could not open station map")
+    try:
+        set_startup_map(first)
+    except Exception as e:
+        log("Startup map configuration not changed: "+str(e))
     result={"build":BUILD,"station":first,"base":second,"intro":intro,"arrival":arrival,"status":"generated"}
     temp=MARK+".tmp"
     with open(temp,"w",encoding="utf-8") as f:
