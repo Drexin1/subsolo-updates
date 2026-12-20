@@ -1,12 +1,13 @@
 {
-  "Build": 23,
+  "Build": 24,
   "base": 18,
   "files": {
-    "JOGAR.html": "2044a072b1dfb5d63a0c32e1b04bf2bd6a16a9205abb8c05c21ed98d0fb3aee9",
+    "JOGAR.html": "ab00ab71712212379b7feda2d1d694c401b59b7f04d71fe2f5bfca20b4b26ff0",
     "acervo-render.js": "44b6d582f114921ff4f7d77d1110a825d2bd33824335466d32b36d51aad5b351",
     "bodycam20.js": "332e6bcfae924d7d8743e57ae9fbddab747474fd45460ace9d2fa2ec9a55d2e0",
     "cinema21.js": "8f456b7de83edd89e251ef5a78b396b97513f1e50ab8b7be0b2cc8b5acddfc79",
     "repairs22.js": "76d50063e2fd7594cbee54dba6a2facbaf9ff50cb9761cd50dd745a18eb1f3dd",
-    "menu23.js": "1ed63b95875bd9cdfcec22765c9cb929b9f8380d96aceae5ab977377f1088bd0"
+    "menu23.js": "1ed63b95875bd9cdfcec22765c9cb929b9f8380d96aceae5ab977377f1088bd0",
+    "assets24.js": "aafc26d017723f4ffa9f00bf2c73b875012f1c8ce491b5dfb621aae356a4b06a"
   }
 }
